@@ -29,11 +29,10 @@
 ---
 
 ### 📊 Моя активность в коде
-<p align="left">
-<img height="180em" src="https://github-readme-stats.vercel.app/api?username=RoKivals&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true" />
-<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=RoKivals&layout=compact&theme=tokyonight&langs_count=6" />
-</p>
-
+<div align="left">
+  <img height="180" src="https://github-readme-stats-selfhost-one.vercel.app/api?username=RoKivals&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true" />
+  <img height="180" src="https://github-readme-stats-selfhost-one.vercel.app/api/top-langs/?username=RoKivals&layout=compact&theme=tokyonight&langs_count=6" />
+</div>
 ---
 
 ### 📫 Связаться со мной
