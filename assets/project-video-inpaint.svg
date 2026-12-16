@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 124" width="100%" height="100%" role="img" aria-label="Video Inpainting Neural Network">
+  <defs>
+    <pattern id="screentone-video" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.8" fill="#ffffff" fill-opacity="0.035"/>
+    </pattern>
+  </defs>
+  <style>
+    .tag { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: bold; letter-spacing: 1px; fill: #00f5d4; }
+    .name { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 800; fill: #f0f2f8; }
+    .line { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; fill: #8d93a8; }
+    .stack { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.5px; font-weight: bold; letter-spacing: 1px; fill: #586075; }
+    .lbl { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: bold; letter-spacing: 1.5px; fill: #72798f; }
+    .val { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 900; fill: #00f5d4; }
+    .sub { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9px; font-weight: bold; letter-spacing: 0.5px; fill: #63697e; }
+  </style>
+  <rect width="850" height="124" fill="#07080c" rx="8" stroke="#1d202e" stroke-width="1.2"/>
+  <rect width="850" height="124" fill="url(#screentone-video)" rx="8"/>
+  <rect x="0" y="14" width="4" height="96" fill="#00f5d4"/>
+
+  <text x="32" y="30" class="tag">[03 // COMPUTER VISION]</text>
+  <text x="32" y="62" class="name">Video Inpainting Neural Network</text>
+  <text x="32" y="86" class="line">Neural-network pipeline for removing dynamic objects from video using segmentation masks.</text>
+  <text x="32" y="108" class="stack">PYTHON  •  DEEP LEARNING  •  COMPUTER VISION  •  SEGMENTATION MASKS</text>
+
+  <line x1="636" y1="22" x2="636" y2="102" stroke="#181a26" stroke-width="1"/>
+  <text x="656" y="36" class="lbl">DOMAIN</text>
+  <text x="656" y="72" class="val">CV / ML</text>
+  <text x="656" y="94" class="sub">VIDEO • MASKS</text>
+</svg>

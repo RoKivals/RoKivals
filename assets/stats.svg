@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 328" width="100%" height="100%" role="img" aria-label="Telemetry HUD for RoKivals">
+  <defs>
+    <pattern id="stat-screentone" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.8" fill="#ffffff" fill-opacity="0.035"/>
+    </pattern>
+    <linearGradient id="hud-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5e1a"/>
+      <stop offset="100%" stop-color="#00f5d4"/>
+    </linearGradient>
+    <clipPath id="lang-bar-clip">
+      <rect x="36" y="282" width="778" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .val { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 27px; font-weight: 900; letter-spacing: 0.4px; }
+    .lbl { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: bold; letter-spacing: 1.5px; fill: #72798f; }
+    .sub { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9px; font-weight: bold; letter-spacing: 0.5px; }
+    .tag { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #ff5e1a; font-weight: bold; letter-spacing: 1px; }
+    .lang { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: bold; fill: #d0d6e6; }
+  </style>
+
+  <rect width="850" height="328" fill="#07080c" rx="8" stroke="#1d202e" stroke-width="1.2"/>
+  <rect width="850" height="328" fill="url(#stat-screentone)" rx="8"/>
+  <rect x="36" y="1" width="778" height="2" fill="url(#hud-accent)" opacity="0.85"/>
+
+  <!-- Top Status Bar -->
+  <text x="36" y="31" class="tag">[TELEMETRY // ROKIVALS]</text>
+  <text x="814" y="31" text-anchor="end" class="sub" fill="#63697e">SYNCED 2026-12-16 UTC</text>
+  <line x1="36" y1="43" x2="814" y2="43" stroke="#181a26" stroke-width="1"/>
+
+  <!-- 4 KPI Columns -->
+  <g transform="translate(36, 68)"><text y="0" class="lbl">OWNED REPOS</text><text y="36" class="val" fill="#f0f2f8">16</text><text y="56" class="sub" fill="#63697e">PUBLIC REPOS</text></g><g transform="translate(248, 68)"><text y="0" class="lbl">RECENT EVENTS</text><text y="36" class="val" fill="#ff5e1a">1</text><text y="56" class="sub" fill="#63697e">PUBLIC PULSE</text></g><g transform="translate(444, 68)"><text y="0" class="lbl">STARS &amp; FANS</text><text y="36" class="val" fill="#00f5d4">3 ★</text><text y="56" class="sub" fill="#63697e">4 FOLLOWERS</text></g><g transform="translate(656, 68)"><text y="0" class="lbl">CODE LANGS</text><text y="36" class="val" fill="#f0f2f8">8</text><text y="56" class="sub" fill="#63697e">FILTERED STACK</text></g>
+  <line x1="226" y1="62" x2="226" y2="128" stroke="#181a26" stroke-width="1"/>
+  <line x1="422" y1="62" x2="422" y2="128" stroke="#181a26" stroke-width="1"/>
+  <line x1="634" y1="62" x2="634" y2="128" stroke="#181a26" stroke-width="1"/>
+
+  <line x1="36" y1="142" x2="814" y2="142" stroke="#181a26" stroke-width="1"/>
+
+  <!-- Activity Matrix / Pulse -->
+  <text x="36" y="166" class="lbl" fill="#72798f">28-DAY PUBLIC EVENT PULSE</text>
+  <text x="814" y="166" text-anchor="end" class="sub" fill="#63697e">REST FALLBACK</text>
+  <rect x="36" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="64" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="92" y="182" width="22" height="62" rx="3" fill="#00f5d4"/>
+  <rect x="120" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="148" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="176" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="204" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="232" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="260" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="288" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="316" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="344" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="372" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="400" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="428" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="456" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="484" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="512" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="540" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="568" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="596" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="624" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="652" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="680" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="708" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="736" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="764" y="238" width="22" height="6" rx="3" fill="#131620"/>
+  <rect x="792" y="238" width="22" height="6" rx="3" fill="#131620"/>
+
+  <line x1="36" y1="256" x2="814" y2="256" stroke="#181a26" stroke-width="1"/>
+
+  <!-- Source Languages -->
+  <text x="36" y="274" class="lbl">SOURCE LANGUAGES</text>
+  <text x="814" y="274" text-anchor="end" class="sub" fill="#63697e">EXCLUDES ARCHIVES &amp; NOTEBOOKS</text>
+  <g clip-path="url(#lang-bar-clip)">
+    <rect x="36.00" y="282" width="605.27" height="10" fill="#00f5d4"/><rect x="641.27" y="282" width="88.94" height="10" fill="#a97bff"/><rect x="730.21" y="282" width="37.51" height="10" fill="#ff5e1a"/><rect x="767.72" y="282" width="27.24" height="10" fill="#7a869a"/><rect x="794.96" y="282" width="15.21" height="10" fill="#f34b7d"/><rect x="810.17" y="282" width="3.83" height="10" fill="#38bdf8"/>
+  </g>
+  <circle cx="40" cy="308" r="3.5" fill="#00f5d4"/><text x="49" y="311.5" class="lang">Python <tspan fill="#63697e">77.7%</tspan></text><circle cx="170" cy="308" r="3.5" fill="#a97bff"/><text x="179" y="311.5" class="lang">Kotlin <tspan fill="#63697e">11.4%</tspan></text><circle cx="300" cy="308" r="3.5" fill="#ff5e1a"/><text x="309" y="311.5" class="lang">Rust <tspan fill="#63697e">4.8%</tspan></text><circle cx="430" cy="308" r="3.5" fill="#7a869a"/><text x="439" y="311.5" class="lang">C <tspan fill="#63697e">3.5%</tspan></text><circle cx="560" cy="308" r="3.5" fill="#f34b7d"/><text x="569" y="311.5" class="lang">C++ <tspan fill="#63697e">2.0%</tspan></text><circle cx="690" cy="308" r="3.5" fill="#38bdf8"/><text x="699" y="311.5" class="lang">Dockerfile <tspan fill="#63697e">0.5%</tspan></text>
+</svg>

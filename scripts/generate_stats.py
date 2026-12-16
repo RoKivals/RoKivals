@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Generate self-hosted dark/light GitHub Telemetry SVG cards for RoKivals."""
+"""Generate self-hosted Cyberpunk HUD GitHub Telemetry SVG for RoKivals."""
 
 from __future__ import annotations
 
 import json
 import os
-import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -28,53 +27,22 @@ EXCLUDED_LANGUAGES = {
 }
 
 GITHUB_LANG_COLORS: dict[str, str] = {
-    "Rust": "#dea584",
-    "Python": "#3572A5",
+    "Rust": "#ff5e1a",
+    "Python": "#00f5d4",
     "C++": "#f34b7d",
-    "C": "#555555",
-    "Kotlin": "#A97BFF",
+    "C": "#7a869a",
+    "Kotlin": "#a97bff",
     "Shell": "#89e051",
-    "Dockerfile": "#384d54",
-    "CMake": "#DA3434",
-    "Dart": "#00B4AB",
-    "Go": "#00ADD8",
+    "Dockerfile": "#38bdf8",
+    "CMake": "#ef4444",
+    "Dart": "#00b4ab",
+    "Go": "#00add8",
     "TypeScript": "#3178c6",
     "JavaScript": "#f1e05a",
     "C#": "#178600",
 }
 
-THEMES: dict[str, dict[str, Any]] = {
-    "dark": {
-        "bg": "#0d1117",
-        "panel": "#11161f",
-        "tile": "#161b22",
-        "border": "#30363d",
-        "panel_border": "#262c36",
-        "text": "#e6edf3",
-        "muted": "#8b949e",
-        "subtle": "#6e7681",
-        "accent": "#7aa2f7",
-        "accent2": "#bb9af7",
-        "accent3": "#2ac3de",
-        "heat": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-        "bar_bg": "#21262d",
-    },
-    "light": {
-        "bg": "#ffffff",
-        "panel": "#f8fafc",
-        "tile": "#ffffff",
-        "border": "#d0d7de",
-        "panel_border": "#d0d7de",
-        "text": "#1f2328",
-        "muted": "#57606a",
-        "subtle": "#656d76",
-        "accent": "#2563eb",
-        "accent2": "#7c3aed",
-        "accent3": "#0891b2",
-        "heat": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-        "bar_bg": "#e5e7eb",
-    },
-}
+HEAT_PALETTE = ["#131620", "#4a1f10", "#8f3612", "#d44d14", "#ff5e1a"]
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -126,7 +94,7 @@ def http_json(
     token: str | None = None,
 ) -> Any:
     headers = {
-        "User-Agent": "RoKivals-Profile-Telemetry/1.0",
+        "User-Agent": "RoKivals-Profile-Telemetry/2.0",
         "Accept": "application/vnd.github+json",
     }
     if token:
@@ -281,7 +249,7 @@ def prepare_languages(
     items: list[dict[str, Any]] = []
     for name, size in ordered:
         pct = (size / total) * 100.0
-        color = lang_colors.get(name) or GITHUB_LANG_COLORS.get(name, "#8b949e")
+        color = GITHUB_LANG_COLORS.get(name) or lang_colors.get(name) or "#8b949e"
         items.append({"name": name, "bytes": size, "pct": pct, "color": color})
     return items
 
@@ -301,7 +269,7 @@ def heat_level(count: int, max_count: int) -> int:
     return 4
 
 
-def render_heatmap_or_pulse(data: dict[str, Any], t: dict[str, Any]) -> str:
+def render_activity_section(data: dict[str, Any]) -> str:
     parts: list[str] = []
     if data["mode"] == "graphql":
         weeks = data["weeks"]
@@ -309,106 +277,94 @@ def render_heatmap_or_pulse(data: dict[str, Any], t: dict[str, Any]) -> str:
         max_c = max(flat) if flat else 0
 
         parts.append(
-            f'<text x="52" y="198" class="mono" font-size="11" font-weight="600" '
-            f'fill="{t["muted"]}">52-WEEK CONTRIBUTION ACTIVITY</text>'
+            '<text x="36" y="166" class="lbl" fill="#72798f">52-WEEK CONTRIBUTION MATRIX</text>'
         )
         parts.append(
-            f'<text x="584" y="198" text-anchor="end" class="mono" font-size="10.5" '
-            f'fill="{t["subtle"]}">Less</text>'
+            '<text x="726" y="166" text-anchor="end" class="sub" fill="#63697e">Less</text>'
         )
-        # Legend squares will be drawn after text? Better place Less/More cleanly
-        start_x = 52
-        start_y = 208
-        step = 10.2
-        size = 7.6
+        for idx, color in enumerate(HEAT_PALETTE):
+            lx = 734 + idx * 10
+            parts.append(
+                f'<rect x="{lx}" y="158" width="7.5" height="7.5" rx="1.5" fill="{color}"/>'
+            )
+        parts.append(
+            '<text x="814" y="166" text-anchor="end" class="sub" fill="#63697e">More</text>'
+        )
+
+        start_x = 36.0
+        start_y = 176.0
+        step_x = 15.0
+        step_y = 10.0
+        cell = 8.5
         for wi, week in enumerate(weeks[-52:]):
-            x = start_x + wi * step
+            x = start_x + wi * step_x
             for di, day in enumerate(week["contributionDays"][:7]):
-                y = start_y + di * 9.5
+                y = start_y + di * step_y
                 lvl = heat_level(int(day["contributionCount"]), max_c)
-                fill = t["heat"][lvl]
                 parts.append(
-                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" '
-                    f'rx="1.8" fill="{fill}"/>'
+                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" '
+                    f'rx="1.8" fill="{HEAT_PALETTE[lvl]}"/>'
                 )
     else:
         pulse = data["daily_pulse"]
         max_v = max((c for _, c in pulse), default=1)
         max_v = max(max_v, 1)
         parts.append(
-            f'<text x="52" y="198" class="mono" font-size="11" font-weight="600" '
-            f'fill="{t["muted"]}">28-DAY PUBLIC EVENT PULSE</text>'
+            '<text x="36" y="166" class="lbl" fill="#72798f">28-DAY PUBLIC EVENT PULSE</text>'
         )
         parts.append(
-            f'<text x="584" y="198" text-anchor="end" class="mono" font-size="10.5" '
-            f'fill="{t["subtle"]}">GitHub REST</text>'
+            '<text x="814" y="166" text-anchor="end" class="sub" fill="#63697e">REST FALLBACK</text>'
         )
-        base_y = 272
-        max_h = 56
-        bar_w = 13
+        base_y = 244
+        max_h = 62
+        bar_w = 22
         gap = 6
-        start_x = 52
+        start_x = 36
         for idx, (_day, cnt) in enumerate(pulse):
             x = start_x + idx * (bar_w + gap)
             h = 6 if cnt == 0 else max(10, int((cnt / max_v) * max_h))
             y = base_y - h
-            fill = t["bar_bg"] if cnt == 0 else t["accent"]
-            opacity = "0.7" if cnt == 0 else "0.9"
+            fill = "#131620" if cnt == 0 else ("#ff5e1a" if cnt >= 3 else "#00f5d4")
             parts.append(
-                f'<rect x="{x}" y="{y}" width="{bar_w}" height="{h}" rx="3" '
-                f'fill="{fill}" opacity="{opacity}"/>'
+                f'<rect x="{x}" y="{y}" width="{bar_w}" height="{h}" rx="3" fill="{fill}"/>'
             )
-    return "\n    ".join(parts)
+    return "\n  ".join(parts)
 
 
-def render_svg(data: dict[str, Any], theme_name: str, now_utc: str) -> str:
-    t = THEMES[theme_name]
+def render_svg(data: dict[str, Any], now_utc: str) -> str:
     langs = prepare_languages(data["lang_bytes"], data["lang_colors"], limit=6)
 
     if data["mode"] == "graphql":
-        kpi2_label = "Contributions (12m)"
-        kpi2_val = f'{data["contributions_12m"]:,}'
-        kpi4_label = "Longest Streak"
-        kpi4_val = f'{data["longest_streak"]} days'
-        repo_scope = "Owned code repos"
+        col1 = ("OWNED REPOS", str(data["owned_repos"]), "#f0f2f8", "PUBLIC + PRIVATE")
+        col2 = ("CONTRIBUTIONS", f'{data["contributions_12m"]:,}', "#ff5e1a", "LAST 12 MONTHS")
+        col3 = ("STARS &amp; FANS", f'{data["stars"]} ★', "#00f5d4", f'{data["followers"]} FOLLOWERS')
+        col4 = ("LONGEST STREAK", f'{data["longest_streak"]}D', "#f0f2f8", f'CURRENT: {data["current_streak"]}D')
     else:
-        kpi2_label = "Recent Public Events"
-        kpi2_val = str(data["recent_events"])
-        kpi4_label = "Active Languages"
-        kpi4_val = str(len(data["lang_bytes"]))
-        repo_scope = "Public code repos"
+        col1 = ("OWNED REPOS", str(data["owned_repos"]), "#f0f2f8", "PUBLIC REPOS")
+        col2 = ("RECENT EVENTS", str(data["recent_events"]), "#ff5e1a", "PUBLIC PULSE")
+        col3 = ("STARS &amp; FANS", f'{data["stars"]} ★', "#00f5d4", f'{data["followers"]} FOLLOWERS')
+        col4 = ("CODE LANGS", str(len(data["lang_bytes"])), "#f0f2f8", "FILTERED STACK")
 
-    kpis = [
-        ("Owned Repos", str(data["owned_repos"]), t["accent"]),
-        (kpi2_label, kpi2_val, t["accent2"]),
-        ("Stars &amp; Followers", f'{data["stars"]} ★ · {data["followers"]} fol.', t["accent3"]),
-        (kpi4_label, kpi4_val, t["accent"]),
+    cols = [
+        (36, col1),
+        (248, col2),
+        (444, col3),
+        (656, col4),
     ]
-
-    kpi_svg: list[str] = []
-    positions = [(52, 68), (324, 68), (52, 128), (324, 128)]
-    for (label, value, dot_color), (kx, ky) in zip(kpis, positions):
-        kpi_svg.append(
-            f'<rect x="{kx}" y="{ky}" width="260" height="50" rx="10" '
-            f'fill="{t["tile"]}" stroke="{t["border"]}" stroke-width="1"/>'
-        )
-        kpi_svg.append(
-            f'<circle cx="{kx + 16}" cy="{ky + 18}" r="4" fill="{dot_color}"/>'
-        )
-        kpi_svg.append(
-            f'<text x="{kx + 27}" y="{ky + 22}" class="sans" font-size="11.5" '
-            f'font-weight="600" fill="{t["muted"]}">{label}</text>'
-        )
-        kpi_svg.append(
-            f'<text x="{kx + 16}" y="{ky + 41}" class="mono" font-size="16" '
-            f'font-weight="700" fill="{t["text"]}">{escape(value)}</text>'
+    kpi_parts: list[str] = []
+    for cx, (lbl, val, val_color, sub) in cols:
+        kpi_parts.append(
+            f'<g transform="translate({cx}, 68)">'
+            f'<text y="0" class="lbl">{lbl}</text>'
+            f'<text y="36" class="val" fill="{val_color}">{escape(val)}</text>'
+            f'<text y="56" class="sub" fill="#63697e">{escape(sub)}</text>'
+            f"</g>"
         )
 
-    # Language progress bar + 2x3 legend
-    bar_x = 644
-    bar_y = 78
-    bar_w = 504
-    bar_h = 14
+    bar_x = 36
+    bar_y = 282
+    bar_w = 778
+    bar_h = 10
     bar_segments: list[str] = []
     if langs:
         cursor = float(bar_x)
@@ -424,70 +380,71 @@ def render_svg(data: dict[str, Any], theme_name: str, now_utc: str) -> str:
             cursor += seg_w
     else:
         bar_segments.append(
-            f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{t["bar_bg"]}"/>'
+            f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="#131620"/>'
         )
 
-    legend_svg: list[str] = []
+    legend_parts: list[str] = []
     for idx, item in enumerate(langs):
-        col = idx % 2
-        row = idx // 2
-        lx = 644 + col * 256
-        ly = 122 + row * 44
-        legend_svg.append(
-            f'<rect x="{lx}" y="{ly}" width="244" height="34" rx="8" '
-            f'fill="{t["tile"]}" stroke="{t["border"]}" stroke-width="1"/>'
-        )
-        legend_svg.append(
-            f'<circle cx="{lx + 16}" cy="{ly + 17}" r="5" fill="{item["color"]}"/>'
-        )
-        legend_svg.append(
-            f'<text x="{lx + 29}" y="{ly + 21}" class="sans" font-size="12.5" '
-            f'font-weight="600" fill="{t["text"]}">{escape(item["name"])}</text>'
-        )
-        legend_svg.append(
-            f'<text x="{lx + 230}" y="{ly + 21}" text-anchor="end" class="mono" '
-            f'font-size="12" font-weight="600" fill="{t["muted"]}">{item["pct"]:.1f}%</text>'
+        lx = 36 + idx * 130
+        legend_parts.append(
+            f'<circle cx="{lx + 4}" cy="308" r="3.5" fill="{item["color"]}"/>'
+            f'<text x="{lx + 13}" y="311.5" class="lang">{escape(item["name"])} '
+            f'<tspan fill="#63697e">{item["pct"]:.1f}%</tspan></text>'
         )
 
-    activity_svg = render_heatmap_or_pulse(data, t)
+    activity_svg = render_activity_section(data)
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="GitHub Telemetry for {escape(data["username"])}">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 328" width="100%" height="100%" role="img" aria-label="Telemetry HUD for {escape(data["username"])}">
   <defs>
-    <clipPath id="langBarClip_{theme_name}">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7"/>
+    <pattern id="stat-screentone" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.8" fill="#ffffff" fill-opacity="0.035"/>
+    </pattern>
+    <linearGradient id="hud-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5e1a"/>
+      <stop offset="100%" stop-color="#00f5d4"/>
+    </linearGradient>
+    <clipPath id="lang-bar-clip">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
     </clipPath>
-    <style>
-      .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-      .mono {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
-    </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="1199" height="319" rx="16" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <style>
+    .val {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 27px; font-weight: 900; letter-spacing: 0.4px; }}
+    .lbl {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: bold; letter-spacing: 1.5px; fill: #72798f; }}
+    .sub {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9px; font-weight: bold; letter-spacing: 0.5px; }}
+    .tag {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #ff5e1a; font-weight: bold; letter-spacing: 1px; }}
+    .lang {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: bold; fill: #d0d6e6; }}
+  </style>
 
-  <!-- Left panel: GitHub Telemetry -->
-  <rect x="32" y="24" width="572" height="264" rx="12" fill="{t["panel"]}" stroke="{t["panel_border"]}" stroke-width="1"/>
-  <text x="52" y="50" class="sans" font-size="15" font-weight="700" fill="{t["text"]}">GitHub Telemetry</text>
-  <text x="584" y="50" text-anchor="end" class="mono" font-size="11.5" fill="{t["muted"]}">@{escape(data["username"])}</text>
+  <rect width="850" height="328" fill="#07080c" rx="8" stroke="#1d202e" stroke-width="1.2"/>
+  <rect width="850" height="328" fill="url(#stat-screentone)" rx="8"/>
+  <rect x="36" y="1" width="778" height="2" fill="url(#hud-accent)" opacity="0.85"/>
 
-  {"".join(kpi_svg)}
+  <!-- Top Status Bar -->
+  <text x="36" y="31" class="tag">[TELEMETRY // {escape(data["username"].upper())}]</text>
+  <text x="814" y="31" text-anchor="end" class="sub" fill="#63697e">SYNCED {now_utc}</text>
+  <line x1="36" y1="43" x2="814" y2="43" stroke="#181a26" stroke-width="1"/>
+
+  <!-- 4 KPI Columns -->
+  {"".join(kpi_parts)}
+  <line x1="226" y1="62" x2="226" y2="128" stroke="#181a26" stroke-width="1"/>
+  <line x1="422" y1="62" x2="422" y2="128" stroke="#181a26" stroke-width="1"/>
+  <line x1="634" y1="62" x2="634" y2="128" stroke="#181a26" stroke-width="1"/>
+
+  <line x1="36" y1="142" x2="814" y2="142" stroke="#181a26" stroke-width="1"/>
+
+  <!-- Activity Matrix / Pulse -->
   {activity_svg}
 
-  <!-- Right panel: Source Languages -->
-  <rect x="624" y="24" width="544" height="264" rx="12" fill="{t["panel"]}" stroke="{t["panel_border"]}" stroke-width="1"/>
-  <text x="644" y="50" class="sans" font-size="15" font-weight="700" fill="{t["text"]}">Source Languages</text>
-  <text x="1148" y="50" text-anchor="end" class="mono" font-size="11.5" fill="{t["muted"]}">{repo_scope}</text>
+  <line x1="36" y1="256" x2="814" y2="256" stroke="#181a26" stroke-width="1"/>
 
-  <g clip-path="url(#langBarClip_{theme_name})">
+  <!-- Source Languages -->
+  <text x="36" y="274" class="lbl">SOURCE LANGUAGES</text>
+  <text x="814" y="274" text-anchor="end" class="sub" fill="#63697e">EXCLUDES ARCHIVES &amp; NOTEBOOKS</text>
+  <g clip-path="url(#lang-bar-clip)">
     {"".join(bar_segments)}
   </g>
-
-  {"".join(legend_svg)}
-
-  <text x="644" y="271" class="sans" font-size="11" fill="{t["subtle"]}">Excludes archive dumps &amp; notebook JSON · Auto-synced daily</text>
-
-  <!-- Card footer -->
-  <text x="36" y="306" class="mono" font-size="10.5" fill="{t["subtle"]}">Updated {now_utc} · Powered by GitHub Actions</text>
-  <text x="1164" y="306" text-anchor="end" class="mono" font-size="10.5" fill="{t["subtle"]}">github.com/{escape(data["username"])}</text>
+  {"".join(legend_parts)}
 </svg>
 """
     ET.fromstring(svg)
@@ -510,11 +467,10 @@ def main() -> int:
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-    for theme in ("dark", "light"):
-        svg_text = render_svg(data, theme, now_utc)
-        out_path = ASSETS_DIR / f"stats-{theme}.svg"
-        out_path.write_text(svg_text, encoding="utf-8")
-        print(f"Wrote {out_path} ({len(svg_text)} bytes, mode={data['mode']})")
+    svg_text = render_svg(data, now_utc)
+    out_path = ASSETS_DIR / "stats.svg"
+    out_path.write_text(svg_text, encoding="utf-8")
+    print(f"Wrote {out_path} ({len(svg_text)} bytes, mode={data['mode']})")
 
     return 0
 

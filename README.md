@@ -4,76 +4,132 @@
 
 <a id="english"></a>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-    <img src="./assets/banner-light.svg" alt="Vyacheslav — Backend & Systems Engineer" width="100%" />
-  </picture>
-</p>
+<div align="center">
+
+<img src="./assets/banner.svg" alt="ROKIVALS // Backend & Systems Engineer" width="100%" />
+
+<h3>Vyacheslav · Backend &amp; Systems Engineer (Rust / Python / C++) · High-Load &amp; Infrastructure</h3>
 
 <p align="center">
-  <a href="https://t.me/RoKivals"><img src="https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
-  <a href="https://linkedin.com/in/RoKivals"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:slava111103@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://t.me/RoKivals">
+    <img src="https://img.shields.io/badge/TELEGRAM-@RoKivals-0c0e14?style=for-the-badge&logo=telegram&logoColor=2CA5E0&borderColor=ff5e1a" alt="Telegram" />
+  </a>
+  <a href="https://linkedin.com/in/RoKivals">
+    <img src="https://img.shields.io/badge/LINKEDIN-RoKivals-0c0e14?style=for-the-badge&logo=linkedin&logoColor=0A66C2&borderColor=ff5e1a" alt="LinkedIn" />
+  </a>
+  <a href="mailto:slava111103@gmail.com">
+    <img src="https://img.shields.io/badge/EMAIL-slava111103@gmail.com-0c0e14?style=for-the-badge&logo=gmail&logoColor=EA4335&borderColor=ff5e1a" alt="Email" />
+  </a>
 </p>
 
----
-
-### Engineering Philosophy
-
-Engineering doesn't stop at writing code. I design fault-tolerant backends, eliminate architectural bottlenecks, profile memory and concurrency, and rely on observability metrics to drive technical decisions.
-
-- 🎓 **M.Sc. candidate** in Artificial Intelligence & Project Management (Moscow Aviation Institute).
-- ⚙️ **Core focus:** Systems programming, high-load asynchronous architectures, and reproducible production infrastructure.
-- 📊 **What drives me:** Turning complex bottlenecks into measurable, resilient, and maintainable systems.
+</div>
 
 ---
 
-### 🏗️ Engineering Highlights
+<div align="center">
 
-> *Selected production & R&D architectures (NDA-safe overview — focusing on engineering scope and stack).*
+> *"Engineering doesn't stop at writing code — zero-unsafe mindset, metrics over guesses."*
 
-| Domain | What I Build & Solve | Core Stack |
-| :--- | :--- | :--- |
-| **Systems & 3D Medical Imaging** | Modular zero-`unsafe` Rust framework for volumetric CT/medical image analysis & DSP; hybrid CPU-first mathematical pipeline with anatomical confidence validation, optional ML/ONNX fallback, HTTP API, CLI, and 3D web viewer. | `Rust` `ndarray` `rayon` `rustfft` `Axum` `DSP` |
-| **Backend & Distributed Microservices** | Async high-load APIs, DDD monorepos, multi-service B2B/logistics platforms (7+ bounded contexts: identity, catalog, warehouse, orders, logistics, finance), and multiplayer game backends orchestrating on-demand container instances. | `Python` `FastAPI` `Granian` `PostgreSQL` `Redis` `Docker` |
-| **Platform Engineering & Observability** | Production `k3s` Kubernetes clusters, `Traefik` edge routing, `Argo CD` GitOps for databases & monitoring, automated `GitLab CI/CD`, full `Prometheus` + `Grafana` observability, and identity/notification services with `Flutter Web` clients. | `k3s` `Traefik` `Argo CD` `Prometheus` `Grafana` `GitLab CI` `Flutter` |
+**M.Sc. in AI &amp; Project Management (MAI)** · High-Load Systems · 3D Medical DSP · `k3s` Infrastructure
+
+</div>
 
 ---
 
-### 🚀 Tech Stack
+<div align="center">
 
-| Category | Technologies |
-| :--- | :--- |
-| **Languages** | ![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white) ![Python](https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white) |
-| **Backend & Data** | ![Tokio](https://img.shields.io/badge/Tokio-1B1F23?style=for-the-badge&logo=rust&logoColor=white) ![Axum](https://img.shields.io/badge/Axum-2D3748?style=for-the-badge&logo=rust&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DD0031?style=for-the-badge&logo=redis&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) |
-| **Infra & Observability** | ![Kubernetes](https://img.shields.io/badge/k3s-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-0DB7ED?style=for-the-badge&logo=docker&logoColor=white) ![Traefik](https://img.shields.io/badge/Traefik-24A1C1?style=for-the-badge&logo=traefikproxy&logoColor=white) ![Argo CD](https://img.shields.io/badge/Argo_CD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white) ![GitLab CI](https://img.shields.io/badge/GitLab_CI-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white) |
-| **Tools & Ecosystem** | ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black) ![CMake](https://img.shields.io/badge/CMake-064F8C?style=for-the-badge&logo=cmake&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white) ![Godot](https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godotengine&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white) |
-
----
-
-### 📦 Featured Public Repositories
-
-| Repository | Description |
-| :--- | :--- |
-| [**steam_bot_tg**](https://github.com/RoKivals/steam_bot_tg) | Async Rust Telegram bot workspace built with `tokio`, `teloxide`, `sqlx` (SQLite), `reqwest`, and a typed Steam API resolver. |
-| [**quiz_bot**](https://github.com/RoKivals/quiz_bot) | DDD Python monorepo combining a `FastAPI` + `Granian` ASGI backend, async `SQLAlchemy` / `Alembic` (`PostgreSQL`), and a Telegram bot. |
-| [**Video-Inpating-Neural-network**](https://github.com/RoKivals/Video-Inpating-Neural-network) | Neural-network pipeline for removing dynamic objects from video sequences using segmentation masks. |
-| [**MyPythonCourse**](https://github.com/RoKivals/MyPythonCourse) | Practical Python curriculum and interactive Jupyter notebooks — from language fundamentals to CLI tooling and Git. |
-| [**MAI_Study**](https://github.com/RoKivals/MAI_Study) | Open computer science archive covering AI, cryptography, databases, discrete math, functional programming, and C++. |
-| [**LeetCode-Solutions**](https://github.com/RoKivals/LeetCode-Solutions) · [**YandexAlgorithms**](https://github.com/RoKivals/YandexAlgorithms) | Algorithmic problem-solving, competitive programming, and data structures in C and C++. |
-| [**EV-Routes**](https://github.com/RoKivals/EV-Routes) | Kotlin-based electric vehicle routing and charging-aware path planning project. |
-
----
-
-### 📊 GitHub Telemetry
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-    <img src="./assets/stats-light.svg" alt="RoKivals GitHub Telemetry" width="100%" />
-  </picture>
+<p>
+  <img src="https://img.shields.io/badge/Rust-0c0e14?style=for-the-badge&logo=rust&logoColor=ff5e1a&borderColor=ff5e1a" alt="Rust" />
+  <img src="https://img.shields.io/badge/Python-0c0e14?style=for-the-badge&logo=python&logoColor=3776AB&borderColor=ff5e1a" alt="Python" />
+  <img src="https://img.shields.io/badge/C++-0c0e14?style=for-the-badge&logo=cplusplus&logoColor=00599C&borderColor=ff5e1a" alt="C++" />
+  <img src="https://img.shields.io/badge/Dart-0c0e14?style=for-the-badge&logo=dart&logoColor=0175C2&borderColor=ff5e1a" alt="Dart" />
+  <img src="https://img.shields.io/badge/SQL-0c0e14?style=for-the-badge&logo=postgresql&logoColor=4479A1&borderColor=ff5e1a" alt="SQL" />
 </p>
+
+<p>
+  <img src="https://img.shields.io/badge/Tokio-0c0e14?style=for-the-badge&logo=rust&logoColor=DEA584&borderColor=00f5d4" alt="Tokio" />
+  <img src="https://img.shields.io/badge/Axum-0c0e14?style=for-the-badge&logo=rust&logoColor=DEA584&borderColor=00f5d4" alt="Axum" />
+  <img src="https://img.shields.io/badge/FastAPI-0c0e14?style=for-the-badge&logo=fastapi&logoColor=009688&borderColor=00f5d4" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-0c0e14?style=for-the-badge&logo=postgresql&logoColor=4169E1&borderColor=00f5d4" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Redis-0c0e14?style=for-the-badge&logo=redis&logoColor=DD0031&borderColor=00f5d4" alt="Redis" />
+  <img src="https://img.shields.io/badge/SQLite-0c0e14?style=for-the-badge&logo=sqlite&logoColor=003B57&borderColor=00f5d4" alt="SQLite" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/k3s-0c0e14?style=for-the-badge&logo=kubernetes&logoColor=326CE5&borderColor=1f2336" alt="k3s" />
+  <img src="https://img.shields.io/badge/Docker-0c0e14?style=for-the-badge&logo=docker&logoColor=2496ED&borderColor=1f2336" alt="Docker" />
+  <img src="https://img.shields.io/badge/Traefik-0c0e14?style=for-the-badge&logo=traefikproxy&logoColor=24A1C1&borderColor=1f2336" alt="Traefik" />
+  <img src="https://img.shields.io/badge/Argo_CD-0c0e14?style=for-the-badge&logo=argo&logoColor=EF7B4D&borderColor=1f2336" alt="Argo CD" />
+  <img src="https://img.shields.io/badge/Prometheus-0c0e14?style=for-the-badge&logo=prometheus&logoColor=E6522C&borderColor=1f2336" alt="Prometheus" />
+  <img src="https://img.shields.io/badge/Grafana-0c0e14?style=for-the-badge&logo=grafana&logoColor=F46800&borderColor=1f2336" alt="Grafana" />
+  <img src="https://img.shields.io/badge/GitLab_CI-0c0e14?style=for-the-badge&logo=gitlab&logoColor=FC6D26&borderColor=1f2336" alt="GitLab CI" />
+  <img src="https://img.shields.io/badge/Linux-0c0e14?style=for-the-badge&logo=linux&logoColor=white&borderColor=1f2336" alt="Linux" />
+  <img src="https://img.shields.io/badge/Git-0c0e14?style=for-the-badge&logo=git&logoColor=F05032&borderColor=1f2336" alt="Git" />
+</p>
+
+</div>
+
+---
+
+### 🔥 Engineering Systems
+
+<div align="center">
+
+<img src="./assets/card-dsp.svg" alt="Volumetric Imaging & DSP Core" width="100%" />
+
+<img src="./assets/card-backend.svg" alt="High-Load Microservices & Orchestration" width="100%" />
+
+<img src="./assets/card-platform.svg" alt="k3s Cluster, GitOps & Telemetry" width="100%" />
+
+</div>
+
+---
+
+### ⚡ Open-Source Projects
+
+<div align="center">
+
+<a href="https://github.com/RoKivals/steam_bot_tg">
+  <img src="./assets/project-steam-bot.svg" alt="steam_bot_tg" width="100%" />
+</a>
+
+<a href="https://github.com/RoKivals/quiz_bot">
+  <img src="./assets/project-quiz-bot.svg" alt="quiz_bot" width="100%" />
+</a>
+
+<a href="https://github.com/RoKivals/Video-Inpating-Neural-network">
+  <img src="./assets/project-video-inpaint.svg" alt="Video Inpainting Neural Network" width="100%" />
+</a>
+
+<p>
+  <a href="https://github.com/RoKivals/MyPythonCourse">
+    <img src="https://img.shields.io/badge/MyPythonCourse-0c0e14?style=for-the-badge&logo=python&logoColor=ff5e1a&borderColor=1f2336" alt="MyPythonCourse" />
+  </a>
+  <a href="https://github.com/RoKivals/MAI_Study">
+    <img src="https://img.shields.io/badge/MAI_Study-0c0e14?style=for-the-badge&logo=github&logoColor=00f5d4&borderColor=1f2336" alt="MAI_Study" />
+  </a>
+  <a href="https://github.com/RoKivals/LeetCode-Solutions">
+    <img src="https://img.shields.io/badge/LeetCode-0c0e14?style=for-the-badge&logo=leetcode&logoColor=FFA116&borderColor=1f2336" alt="LeetCode-Solutions" />
+  </a>
+  <a href="https://github.com/RoKivals/YandexAlgorithms">
+    <img src="https://img.shields.io/badge/YandexAlgorithms-0c0e14?style=for-the-badge&logo=cplusplus&logoColor=00599C&borderColor=1f2336" alt="YandexAlgorithms" />
+  </a>
+  <a href="https://github.com/RoKivals/EV-Routes">
+    <img src="https://img.shields.io/badge/EV--Routes-0c0e14?style=for-the-badge&logo=kotlin&logoColor=A97BFF&borderColor=1f2336" alt="EV-Routes" />
+  </a>
+</p>
+
+</div>
+
+---
+
+### 📡 Telemetry
+
+<div align="center">
+
+<img src="./assets/stats.svg" alt="RoKivals Telemetry" width="100%" />
+
+</div>
 
 ---
 
@@ -81,7 +137,7 @@ Engineering doesn't stop at writing code. I design fault-tolerant backends, elim
 
 ### 🇷🇺 Коротко обо мне
 
-**Вячеслав — Backend & Systems Engineer (`Rust` · `Python` · `C++`)**
+**Вячеслав — Backend &amp; Systems Engineer (`Rust` · `Python` · `C++`)**
 
 Для меня инженерия не заканчивается написанием кода: важно понимать, как система ведёт себя под нагрузкой, где узкие места по памяти и конкурентности и что показывают метрики в продакшене.
 
